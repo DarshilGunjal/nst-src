@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -8,17 +9,48 @@ declare global {
 }
 
 function getDbPath(): string {
-  const dir = path.join(process.cwd(), '.data');
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+  const isReadOnlyRuntime = Boolean(
+    process.env.VERCEL ||
+      process.env.VERCEL_ENV ||
+      process.env.AWS_LAMBDA_FUNCTION_NAME
+  );
+
+  if (!isReadOnlyRuntime) {
+    try {
+      const localDir = path.join(process.cwd(), '.data');
+      if (!fs.existsSync(localDir)) {
+        fs.mkdirSync(localDir, { recursive: true });
+      }
+      fs.accessSync(localDir, fs.constants.W_OK);
+      return path.join(localDir, 'nst-src.db');
+    } catch {
+      // Fallback to writable temp directory if cwd is read-only
+    }
   }
-  return path.join(dir, 'nst-src.db');
+
+  try {
+    const tmpDir = path.join(os.tmpdir(), 'nst-src-data');
+    if (!fs.existsSync(tmpDir)) {
+      fs.mkdirSync(tmpDir, { recursive: true });
+    }
+    return path.join(tmpDir, 'nst-src.db');
+  } catch {
+    return ':memory:';
+  }
 }
 
 export function getDb(): DatabaseSync {
   if (!globalThis.__nstSrcDb) {
-    const db = new DatabaseSync(getDbPath(), { enableForeignKeys: true });
-    db.exec('PRAGMA journal_mode = WAL;');
+    const dbPath = getDbPath();
+    const db = new DatabaseSync(dbPath, { enableForeignKeys: true });
+    try {
+      db.exec('PRAGMA busy_timeout = 5000;');
+      if (dbPath !== ':memory:') {
+        db.exec('PRAGMA journal_mode = WAL;');
+      }
+    } catch {
+      // Safe fallback when WAL is unavailable in ephemeral filesystems
+    }
     db.exec('PRAGMA foreign_keys = ON;');
     globalThis.__nstSrcDb = db;
   }
