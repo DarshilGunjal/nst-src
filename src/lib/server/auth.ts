@@ -6,7 +6,8 @@ import { BATCHES, type Batch, type PublicUser } from '@/lib/types';
 export const SESSION_COOKIE_NAME = 'nst_src_session';
 
 const DEFAULT_ALLOWED_DOMAINS = [
-  'nst.rishihood.edu.in',
+  'adypu.edu.in',
+  'nst.adypu.edu.in',
   'newtonschool.co',
   'nst.edu.in',
 ];

@@ -1,6 +1,6 @@
-# NST Student Representative Council (SRC) · 2026–2030 Cohort Portal
+# NST ADYPU Student Representative Council (SRC) · 2026–2030 Cohort Portal
 
-Central student-facing governance, issue resolution, town hall, clubs, calendar, and opportunities web application for the **Ramanujan**, **Turing**, and **Hopper** cohorts at NST.
+Central student-facing governance, issue resolution, town hall, clubs, calendar, and opportunities web application for the **Ramanujan**, **Turing**, and **Hopper** cohorts at **Newton School of Technology · ADYPU Campus, Pune**.
 
 ## Architecture & Modules
 
@@ -20,7 +20,7 @@ Central student-facing governance, issue resolution, town hall, clubs, calendar,
 
 ## Backend, Auth & Real-Time Sync
 
-- **Localhost Runtime**: Backed by Node 24's built-in ACID SQLite (`node:sqlite` stored in `.data/nst-src.db`), HMAC-SHA256 signed `HttpOnly` cookie sessions, NST student email domain verification (`@nst.rishihood.edu.in`, `@newtonschool.co`, `@nst.edu.in`), and Server-Sent Events (`/api/realtime`) for live cross-tab updates.
+- **Localhost Runtime**: Backed by Node 24's built-in ACID SQLite (`node:sqlite` stored in `.data/nst-src.db`), HMAC-SHA256 signed `HttpOnly` cookie sessions, NST ADYPU student email domain verification (`@adypu.edu.in`, `@nst.adypu.edu.in`, `@newtonschool.co`, `@nst.edu.in`), and Server-Sent Events (`/api/realtime`) for live cross-tab updates.
 - **Production Supabase Schema**: Complete PostgreSQL schema, Row-Level Security policies, public anonymous-safe views, and Realtime publication setup included in `supabase/migrations/001_initial_schema.sql`.
 
 ## Local Development

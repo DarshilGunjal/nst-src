@@ -163,7 +163,7 @@ export function AuthModal() {
                           required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="name.surname@nst.rishihood.edu.in"
+                          placeholder="name.surname@adypu.edu.in"
                           className="w-full border border-[var(--border-strong)] bg-[var(--bg)] pl-9 pr-3 py-2 text-sm focus:outline-none focus:border-[var(--accent)]"
                         />
                       </div>

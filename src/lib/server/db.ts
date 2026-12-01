@@ -253,17 +253,17 @@ function seedIfEmpty(db: DatabaseSync): void {
 
     const users: Array<[string, string, string, string, string, string | null, string | null, string]> = [
       // 4 Elected SRC Representatives
-      ['usr_admin_1', 'aarav.mehta@nst.rishihood.edu.in', 'Aarav Mehta', 'Ramanujan', 'src_admin', 'SRC President · Management Liaison', 'Hostel A · 304', '2026-08-10T09:00:00Z'],
-      ['usr_admin_2', 'diya.kulkarni@nst.rishihood.edu.in', 'Diya Kulkarni', 'Turing', 'src_admin', 'VP · Student Experience & Welfare', 'Hostel B · 214', '2026-08-10T09:00:00Z'],
-      ['usr_admin_3', 'kabir.sharma@nst.rishihood.edu.in', 'Kabir Sharma', 'Hopper', 'src_admin', 'General Secretary · Hostel & Residential Life', 'Hostel C · 118', '2026-08-10T09:00:00Z'],
-      ['usr_admin_4', 'meera.nair@nst.rishihood.edu.in', 'Meera Nair', 'Ramanujan', 'src_admin', 'Coordinator · Clubs, Events & Culture', 'Hostel B · 408', '2026-08-10T09:00:00Z'],
+      ['usr_admin_1', 'aarav.mehta@adypu.edu.in', 'Aarav Mehta', 'Ramanujan', 'src_admin', 'SRC President · Management Liaison', 'Hostel A · 304', '2026-08-10T09:00:00Z'],
+      ['usr_admin_2', 'diya.kulkarni@adypu.edu.in', 'Diya Kulkarni', 'Turing', 'src_admin', 'VP · Student Experience & Welfare', 'Hostel B · 214', '2026-08-10T09:00:00Z'],
+      ['usr_admin_3', 'kabir.sharma@adypu.edu.in', 'Kabir Sharma', 'Hopper', 'src_admin', 'General Secretary · Hostel & Residential Life', 'Hostel C · 118', '2026-08-10T09:00:00Z'],
+      ['usr_admin_4', 'meera.nair@adypu.edu.in', 'Meera Nair', 'Ramanujan', 'src_admin', 'Coordinator · Clubs, Events & Culture', 'Hostel B · 408', '2026-08-10T09:00:00Z'],
       // Students across Ramanujan, Turing, Hopper
-      ['usr_stu_1', 'ananya.verma@nst.rishihood.edu.in', 'Ananya Verma', 'Turing', 'student', null, 'Hostel B · 312', '2026-08-18T10:00:00Z'],
-      ['usr_stu_2', 'rohan.das@nst.rishihood.edu.in', 'Rohan Das', 'Ramanujan', 'student', null, 'Hostel A · 109', '2026-08-18T10:15:00Z'],
-      ['usr_stu_3', 'ishaan.patel@nst.rishihood.edu.in', 'Ishaan Patel', 'Hopper', 'student', null, 'Hostel C · 402', '2026-08-19T11:20:00Z'],
+      ['usr_stu_1', 'ananya.verma@adypu.edu.in', 'Ananya Verma', 'Turing', 'student', null, 'Hostel B · 312', '2026-08-18T10:00:00Z'],
+      ['usr_stu_2', 'rohan.das@adypu.edu.in', 'Rohan Das', 'Ramanujan', 'student', null, 'Hostel A · 109', '2026-08-18T10:15:00Z'],
+      ['usr_stu_3', 'ishaan.patel@adypu.edu.in', 'Ishaan Patel', 'Hopper', 'student', null, 'Hostel C · 402', '2026-08-19T11:20:00Z'],
       ['usr_stu_4', 'sana.khan@newtonschool.co', 'Sana Khan', 'Turing', 'student', null, 'Hostel B · 119', '2026-08-20T14:00:00Z'],
-      ['usr_stu_5', 'vikram.rao@nst.rishihood.edu.in', 'Vikram Rao', 'Ramanujan', 'student', null, 'Hostel A · 220', '2026-08-21T08:30:00Z'],
-      ['usr_stu_6', 'tara.bose@nst.rishihood.edu.in', 'Tara Bose', 'Hopper', 'student', null, 'Hostel C · 305', '2026-08-22T16:45:00Z'],
+      ['usr_stu_5', 'vikram.rao@adypu.edu.in', 'Vikram Rao', 'Ramanujan', 'student', null, 'Hostel A · 220', '2026-08-21T08:30:00Z'],
+      ['usr_stu_6', 'tara.bose@adypu.edu.in', 'Tara Bose', 'Hopper', 'student', null, 'Hostel C · 305', '2026-08-22T16:45:00Z'],
     ];
 
     for (const u of users) {
@@ -284,9 +284,9 @@ function seedIfEmpty(db: DatabaseSync): void {
     ]> = [
       [
         'iss_01', 'SRC-26-041',
-        'Extend evening shuttle frequency between Academic Block & Sonipat Metro till 11:30 PM',
-        'Students staying back for ICPC practice, robotics lab builds, and design critiques routinely miss the 9:45 PM shuttle. Adding a 10:30 PM and 11:30 PM loop on weekdays avoids unsafe solo cab waits near the highway.',
-        'Student Experience & Welfare', 'Transport', 'Turing', 'Main Gate & Shuttle Bay',
+        'Extend evening shuttle frequency between NST ADYPU Academic Block & Viman Nagar / Lohegaon till 11:30 PM',
+        'Students staying back for ICPC practice, robotics lab builds, and design critiques routinely miss the 9:45 PM shuttle. Adding a 10:30 PM and 11:30 PM loop on weekdays avoids unsafe late-night cab waits along Charholi–Lohegaon road.',
+        'Student Experience & Welfare', 'Transport', 'Turing', 'ADYPU Main Gate & Shuttle Bay',
         'Urgent', 'Escalated to NST Management', 0, 'usr_stu_1', null,
         'Consolidated 48 batch signatures and submitted route logs to Campus Operations on Nov 26. Transport Vendor SLA amendment is in final sign-off for a 2-bus night pilot starting Dec 8.',
         'usr_admin_2', '2026-11-22T17:15:00Z', '2026-11-29T10:30:00Z',
@@ -363,8 +363,8 @@ function seedIfEmpty(db: DatabaseSync): void {
       ],
       [
         'iss_10', 'SRC-26-050',
-        'Duplicate report: Late-night 11 PM campus shuttle needed after Coding Labs',
-        'Many Hopper students finishing evening DSA labs around 10:45 PM have no campus shuttle back to the metro pickup point.',
+        'Duplicate report: Late-night 11 PM NST ADYPU shuttle needed after Coding Labs',
+        'Many Hopper students finishing evening DSA labs around 10:45 PM have no campus shuttle toward Lohegaon / Viman Nagar pickup points.',
         'Student Experience & Welfare', 'Transport', 'Hopper', 'Academic Block Gate 2',
         'Priority', 'Submitted', 0, 'usr_stu_3', null,
         null, null, '2026-12-01T05:10:00Z', '2026-12-01T05:10:00Z',
@@ -546,11 +546,11 @@ function seedIfEmpty(db: DatabaseSync): void {
         'Cross-cohort 36-hour engineering and product sprint. Mixed teams across Ramanujan, Turing, and Hopper receive hardware kits and cloud credits.', 1,
       ],
       [
-        'evt_03', 'CAL-2612-03', 'North India ICPC Regional Mock & Algorithmic Sprint', 'Inter-Collegiate',
+        'evt_03', 'CAL-2612-03', 'Pune Inter-Collegiate ICPC Regional Mock & Algorithmic Sprint', 'Inter-Collegiate',
         'CodeForge CP Guild', 'All Cohorts',
         '2026-12-15T14:00:00+05:30', '2026-12-15T19:00:00+05:30',
         'Coding Studio C-101',
-        '5-hour ICPC-style simulated contest hosted with visiting teams from IIIT-D and DTU. Official leaderboard & live editorial walkthrough.', 1,
+        '5-hour ICPC-style simulated contest hosted with visiting teams from COEP, PICT, and IIIT Pune. Official leaderboard & live editorial walkthrough.', 1,
       ],
       [
         'evt_04', 'CAL-2612-04', 'Swiss Grid & Editorial Systems Critique', 'Workshop',
@@ -587,7 +587,7 @@ function seedIfEmpty(db: DatabaseSync): void {
     const clubs: Array<[string, string, string, string, string, string, string, string, number, string, string, string, string]> = [
       [
         'clb_01', 'tensor-systems-lab', 'Tensor & Systems Collective', 'AI & Systems Engineering',
-        'Ramanujan · Turing · Hopper', 'Vikram Rao', 'Ramanujan', 'vikram.rao@nst.rishihood.edu.in',
+        'Ramanujan · Turing · Hopper', 'Vikram Rao', 'Ramanujan', 'vikram.rao@adypu.edu.in',
         84, 'Wednesdays · 19:30 IST · Lab B-201',
         JSON.stringify([
           'Ship 4 open-source campus tools built by cross-batch squads',
@@ -602,12 +602,12 @@ function seedIfEmpty(db: DatabaseSync): void {
       ],
       [
         'clb_02', 'codeforge-cp-guild', 'CodeForge CP Guild', 'Competitive Programming',
-        'Ramanujan · Turing · Hopper', 'Ananya Verma', 'Turing', 'ananya.verma@nst.rishihood.edu.in',
+        'Ramanujan · Turing · Hopper', 'Ananya Verma', 'Turing', 'ananya.verma@adypu.edu.in',
         112, 'Saturdays · 15:00 IST · Studio C-101',
         JSON.stringify([
           'Qualify 3 NST squads to ICPC Asia West Regional Finals',
           'Run weekly Hopper peer-mentorship ladders in graph theory & DP',
-          'Coordinate inter-collegiate mock contests with Delhi-NCR universities',
+          'Coordinate inter-collegiate mock contests with Pune universities (COEP, PICT, IIIT-P)',
         ]),
         JSON.stringify([
           'Travel & registration grants for regional onsite rounds',
@@ -632,7 +632,7 @@ function seedIfEmpty(db: DatabaseSync): void {
       ],
       [
         'clb_04', 'nst-venture-foundry', 'NST Venture Foundry (E-Cell)', 'Entrepreneurship',
-        'Ramanujan · Turing', 'Rohan Das', 'Ramanujan', 'rohan.das@nst.rishihood.edu.in',
+        'Ramanujan · Turing', 'Rohan Das', 'Ramanujan', 'rohan.das@adypu.edu.in',
         68, 'Fridays · 17:30 IST · Seminar 102',
         JSON.stringify([
           'Incubate 8 early student product teams through customer discovery',
@@ -647,7 +647,7 @@ function seedIfEmpty(db: DatabaseSync): void {
       ],
       [
         'clb_05', 'resonance-culture', 'Resonance Music & Culture', 'Culture & Performing Arts',
-        'All Cohorts', 'Meera Nair', 'Ramanujan', 'meera.nair@nst.rishihood.edu.in',
+        'All Cohorts', 'Meera Nair', 'Ramanujan', 'meera.nair@adypu.edu.in',
         79, 'Tuesdays · 20:00 IST · Amphitheatre',
         JSON.stringify([
           'Produce 3 acoustic courtyard evenings & annual cultural showcase',
@@ -662,12 +662,12 @@ function seedIfEmpty(db: DatabaseSync): void {
       ],
       [
         'clb_06', 'trailblazers-endurance', 'Trailblazers Endurance & Athletics', 'Sports & Wellbeing',
-        'Hopper · Turing', 'Ishaan Patel', 'Hopper', 'ishaan.patel@nst.rishihood.edu.in',
+        'Hopper · Turing', 'Ishaan Patel', 'Hopper', 'ishaan.patel@adypu.edu.in',
         95, 'Tue/Thu/Sun · 06:15 IST · Main Track',
         JSON.stringify([
           'Organize Tri-Batch 5K Dawn Run and Inter-Hostel League',
           'Partner with Student Welfare on campus sports injury first-aid kits',
-          'Lead weekend trail & cycling excursions around Sonipat',
+          'Lead weekend trail & cycling excursions around Charholi, Dighi Hills & Pune',
         ]),
         JSON.stringify([
           'Portable hydration & electrolyte station for dawn tracks',
@@ -738,11 +738,11 @@ function seedIfEmpty(db: DatabaseSync): void {
         JSON.stringify(['Founder Grant', 'Campus', 'MVP']), '2026-11-27T10:15:00Z',
       ],
       [
-        'opp_05', 'OPP-26-105', 'Sonipat Rural STEM & Python Weekend Fellows',
-        'Rishihood Civic Outreach', 'Volunteering', '2027-01-10', 1,
+        'opp_05', 'OPP-26-105', 'Pune & Charholi Rural STEM & Python Weekend Fellows',
+        'ADYPU Civic Outreach', 'Volunteering', '2027-01-10', 1,
         'Official Civic Credit + Transport Provided', 'All Cohorts',
-        'https://rishihood.edu.in',
-        'Teach hands-on Python, logic puzzles, and micro:bit circuits for 4 hours every alternate Saturday at partner government high schools.',
+        'https://adypu.edu.in',
+        'Teach hands-on Python, logic puzzles, and micro:bit circuits for 4 hours every alternate Saturday at partner schools around Charholi & Lohegaon.',
         JSON.stringify(['Community', 'Teaching', 'Weekend']), '2026-11-28T08:45:00Z',
       ],
       [

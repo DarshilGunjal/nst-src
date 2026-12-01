@@ -23,9 +23,9 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'NST SRC · Student Representative Council (2026–2030)',
+  title: 'NST ADYPU SRC · Student Representative Council (2026–2030)',
   description:
-    'Central student-facing governance, issue resolution pipeline, town halls, clubs, and opportunities portal for Ramanujan, Turing, and Hopper cohorts at NST.',
+    'Central student-facing governance, issue resolution pipeline, town halls, clubs, and opportunities portal for Ramanujan, Turing, and Hopper cohorts at NST ADYPU Campus, Pune.',
 };
 
 export default function RootLayout({

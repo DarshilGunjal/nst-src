@@ -158,7 +158,7 @@ export function IssueTrackerHub({
                 01 / STUDENT VOICE & ISSUE TRACKER
               </span>
               <span className="px-2 py-0.5 border border-[var(--border)] text-[var(--ink-muted)]">
-                NST 2026–2030 GOVERNANCE
+                NST ADYPU · 2026–2030 GOVERNANCE
               </span>
             </div>
 

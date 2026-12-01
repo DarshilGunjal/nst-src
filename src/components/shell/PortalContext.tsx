@@ -47,7 +47,8 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<PublicUser | null>(null);
   const [personas, setPersonas] = useState<PublicUser[]>([]);
   const [allowedDomains, setAllowedDomains] = useState<string[]>([
-    'nst.rishihood.edu.in',
+    'adypu.edu.in',
+    'nst.adypu.edu.in',
     'newtonschool.co',
     'nst.edu.in',
   ]);

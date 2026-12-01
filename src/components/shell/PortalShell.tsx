@@ -48,7 +48,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-[1440px] mx-auto flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">
           <div className="flex items-center gap-3 truncate">
             <span className="text-[var(--ink)] font-semibold">
-              NST · STUDENT REPRESENTATIVE COUNCIL
+              NST ADYPU · STUDENT REPRESENTATIVE COUNCIL
             </span>
             <span className="hidden sm:inline">/</span>
             <span className="hidden sm:inline">COHORT 2026–2030</span>
@@ -107,10 +107,10 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             </div>
             <div className="leading-none">
               <div className="font-display font-bold text-sm tracking-tight">
-                NST COUNCIL
+                NST ADYPU SRC
               </div>
               <div className="font-mono text-[10px] text-[var(--ink-muted)] tracking-wider mt-0.5">
-                INSTITUTIONAL PORTAL
+                PUNE CAMPUS PORTAL
               </div>
             </div>
           </Link>
@@ -319,10 +319,10 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           <div className="md:col-span-5">
             <div className="font-display font-bold text-lg tracking-tight">
-              NST Student Representative Council
+              NST ADYPU Student Representative Council
             </div>
             <p className="text-xs text-[var(--ink-muted)] mt-1.5 max-w-md leading-relaxed">
-              Elected student governance body for the 2026–2030 Cohort across Ramanujan, Turing, and Hopper batches. Built for transparent escalation, verifiable outcomes, and cross-batch campus culture.
+              Elected student governance body for the 2026–2030 Cohort at Newton School of Technology · ADYPU Campus, Pune across Ramanujan, Turing, and Hopper batches. Built for transparent escalation, verifiable outcomes, and cross-batch campus culture.
             </p>
           </div>
           <div className="md:col-span-4 font-mono text-[11px] space-y-1 text-[var(--ink-muted)]">
@@ -335,7 +335,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
             <div>Meera Nair · Clubs & Culture (Ramanujan)</div>
           </div>
           <div className="md:col-span-3 font-mono text-[10px] uppercase tracking-wider text-[var(--ink-muted)] md:text-right space-y-1">
-            <div>NST CAMPUS · SONIPAT</div>
+            <div>NST ADYPU CAMPUS · PUNE</div>
             <div>TERM: AUG 2026 — JUL 2027</div>
             <div className="text-[var(--accent)]">SQLITE + REALTIME SSE + SUPABASE READY</div>
           </div>

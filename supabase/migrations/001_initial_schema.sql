@@ -16,10 +16,10 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
--- Enforce NST student email domain at database level
+-- Enforce NST ADYPU student email domain at database level
 alter table public.profiles
   add constraint nst_email_domain_check check (
-    email ~* '^[^@]+@(nst\.rishihood\.edu\.in|newtonschool\.co|nst\.edu\.in)$'
+    email ~* '^[^@]+@(adypu\.edu\.in|nst\.adypu\.edu\.in|newtonschool\.co|nst\.edu\.in)$'
   );
 
 -- 2. Issues (author_user_id stays private when is_anonymous = true)
