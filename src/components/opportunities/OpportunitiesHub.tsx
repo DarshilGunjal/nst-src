@@ -28,8 +28,19 @@ export function OpportunitiesHub({
   }, []);
 
   useEffect(() => {
-    void reload();
-  }, [user?.id, reload]);
+    let active = true;
+    fetch('/api/opportunities', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { opportunities: OpportunityDTO[] } | null) => {
+        if (active && data) {
+          setOpportunities(data.opportunities);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
 
   useEffect(() => {
     return subscribeRealtime((msg) => {

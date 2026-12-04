@@ -42,7 +42,12 @@ function getDbPath(): string {
 export function getDb(): DatabaseSync {
   if (!globalThis.__nstSrcDb) {
     const dbPath = getDbPath();
-    const db = new DatabaseSync(dbPath, { enableForeignKeys: true });
+    let db: DatabaseSync;
+    try {
+      db = new DatabaseSync(dbPath, { enableForeignKeys: true });
+    } catch {
+      db = new DatabaseSync(':memory:', { enableForeignKeys: true });
+    }
     try {
       db.exec('PRAGMA busy_timeout = 5000;');
       if (dbPath !== ':memory:') {

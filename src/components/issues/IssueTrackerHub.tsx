@@ -57,8 +57,20 @@ export function IssueTrackerHub({
   }, [sortBy]);
 
   useEffect(() => {
-    void reloadIssues();
-  }, [user?.id, reloadIssues]);
+    let active = true;
+    fetch('/api/issues?sort=' + sortBy, { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { issues: IssueDTO[]; stats: PortalStats } | null) => {
+        if (active && data) {
+          setIssues(data.issues);
+          setStats(data.stats);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [user?.id, sortBy]);
 
   useEffect(() => {
     return subscribeRealtime((msg) => {

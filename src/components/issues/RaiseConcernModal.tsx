@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { EyeOff, Eye, X, Lock, Send } from 'lucide-react';
 import { usePortal } from '@/components/shell/PortalContext';
@@ -30,7 +30,7 @@ export function RaiseConcernModal({
 
   const [domain, setDomain] = useState<IssueDomain>('Student Experience & Welfare');
   const [subCategory, setSubCategory] = useState<string>('Transport');
-  const [batch, setBatch] = useState<Batch>('Turing');
+  const [batchOverride, setBatchOverride] = useState<Batch | null>(null);
   const [urgency, setUrgency] = useState<IssueUrgency>('Priority');
   const [isAnonymous, setIsAnonymous] = useState(true);
   const [title, setTitle] = useState('');
@@ -39,18 +39,15 @@ export function RaiseConcernModal({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (user?.batch) {
-      setBatch(user.batch);
-    }
-  }, [user]);
+  const batch: Batch = batchOverride ?? user?.batch ?? 'Turing';
 
-  useEffect(() => {
-    const subs = DOMAIN_SUBCATEGORIES[domain];
+  const handleDomainSelect = (nextDomain: IssueDomain) => {
+    setDomain(nextDomain);
+    const subs = DOMAIN_SUBCATEGORIES[nextDomain];
     if (!subs.includes(subCategory)) {
       setSubCategory(subs[0]);
     }
-  }, [domain, subCategory]);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -179,7 +176,7 @@ export function RaiseConcernModal({
                         <button
                           key={d}
                           type="button"
-                          onClick={() => setDomain(d)}
+                          onClick={() => handleDomainSelect(d)}
                           className={`text-left px-3 py-2.5 border text-xs font-medium transition-colors cursor-pointer ${
                             active
                               ? 'border-[var(--border-strong)] bg-[var(--ink)] text-[var(--bg)]'
@@ -218,7 +215,7 @@ export function RaiseConcernModal({
                     </label>
                     <select
                       value={batch}
-                      onChange={(e) => setBatch(e.target.value as Batch)}
+                      onChange={(e) => setBatchOverride(e.target.value as Batch)}
                       className="w-full border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs focus:outline-none focus:border-[var(--accent)]"
                     >
                       {BATCHES.map((b) => (

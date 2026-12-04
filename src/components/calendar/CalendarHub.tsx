@@ -29,8 +29,19 @@ export function CalendarHub({
   }, []);
 
   useEffect(() => {
-    void reload();
-  }, [user?.id, reload]);
+    let active = true;
+    fetch('/api/events', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { events: CampusEventDTO[] } | null) => {
+        if (active && data) {
+          setEvents(data.events);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [user?.id]);
 
   useEffect(() => {
     return subscribeRealtime((msg) => {

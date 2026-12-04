@@ -7,10 +7,35 @@ import React, {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
 } from 'react';
 import type { PublicUser, RealtimeMessage } from '@/lib/types';
 
 export type ThemeMode = 'alabaster' | 'obsidian';
+
+const THEME_STORAGE_KEY = 'nst_src_theme';
+const THEME_EVENT = 'nst-src-theme-change';
+
+function subscribeTheme(onChange: () => void): () => void {
+  const handleStorage = (e: StorageEvent) => {
+    if (e.key === THEME_STORAGE_KEY) onChange();
+  };
+  window.addEventListener('storage', handleStorage);
+  window.addEventListener(THEME_EVENT, onChange);
+  return () => {
+    window.removeEventListener('storage', handleStorage);
+    window.removeEventListener(THEME_EVENT, onChange);
+  };
+}
+
+function getThemeSnapshot(): ThemeMode {
+  const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+  return saved === 'obsidian' ? 'obsidian' : 'alabaster';
+}
+
+function getThemeServerSnapshot(): ThemeMode {
+  return 'alabaster';
+}
 
 interface ToastItem {
   id: string;
@@ -53,7 +78,11 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
     'nst.edu.in',
   ]);
   const [authLoading, setAuthLoading] = useState(true);
-  const [theme, setTheme] = useState<ThemeMode>('alabaster');
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [raiseModalOpen, setRaiseModalOpen] = useState(false);
   const [realtimeConnected, setRealtimeConnected] = useState(false);
@@ -95,25 +124,45 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshSession();
-  }, [refreshSession]);
+    let active = true;
+    fetch('/api/auth/session', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            user: PublicUser | null;
+            personas: PublicUser[];
+            allowedDomains: string[];
+          } | null
+        ) => {
+          if (active && data) {
+            setUser(data.user);
+            setPersonas(data.personas ?? []);
+            if (data.allowedDomains?.length) {
+              setAllowedDomains(data.allowedDomains);
+            }
+          }
+        }
+      )
+      .catch(() => {})
+      .finally(() => {
+        if (active) setAuthLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem('nst_src_theme');
-    if (saved === 'obsidian' || saved === 'alabaster') {
-      setTheme(saved);
-      document.documentElement.dataset.theme = saved;
-    }
-  }, []);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next: ThemeMode = prev === 'alabaster' ? 'obsidian' : 'alabaster';
-      document.documentElement.dataset.theme = next;
-      window.localStorage.setItem('nst_src_theme', next);
-      return next;
-    });
-  }, []);
+    const next: ThemeMode = theme === 'alabaster' ? 'obsidian' : 'alabaster';
+    window.localStorage.setItem(THEME_STORAGE_KEY, next);
+    document.documentElement.dataset.theme = next;
+    window.dispatchEvent(new Event(THEME_EVENT));
+  }, [theme]);
 
   useEffect(() => {
     const es = new EventSource('/api/realtime');
